@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>感想掲示板</h1>
+    <img src="{{ url_for('static', filename='images/360_F_293597281_ag5o6wlfbGFtY7znGqoSrrSJMtvXvqvL.jpg') }}">
+    <p>{{ my_dict.insert_something1 }}</p>
+    <p>{{ my_dict.insert_something2 }}</p>
+    <p><a href="/tr">{{ my_dict.insert_something2 }}</a></p>
+
+    <!--繰り返しとif文で記述-->
+    <h2>ユーザー編集</h2>
+    <ul>
+        {% for title in my_dict.test_titles %}
+        {% if title == 'title2' %}
+        <li>{{ title }}</li>
+        {% elif title == 'title3' %}
+        <li>見せられないよ</li>
+        {% else %}
+        <li>xxxx</li>
+        {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
