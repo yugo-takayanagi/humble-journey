@@ -2,7 +2,7 @@
 
 from flask import Flask, jsonify  # jsonifyを追加
 from src import config
-from src.models import User  # Userモデルをインポート
+from src.models import User, Title  # Userモデル、Titleモデルをインポート
 from flask import request, render_template
 
 app = Flask(__name__)
@@ -21,24 +21,56 @@ def init_db_command():
         config.db.create_all()  # 新しくテーブルを作成
     print("Initialized the database.")
 
+# 初期画面、タイトル一覧、初期
+
 
 @app.route('/')
 def itirann1():
-    new_user = User(username='user1', email='user1@example.com')
-    config.db.session.add(new_user)
-    config.db.session.commit()
-    my_dict = {
+    context = {
         'insert_something1': '映画１',
-        'insert_something2': '映画２',
+        'insert_something2': '映画２'
     }
-    return render_template('testapp/index.html', my_dict=my_dict)
+    return render_template('testapp/index.html', context=context)
+
+# 初期画面、タイトル一覧、繰り返しを用いて
 
 
-@app.route('/test')
-def other1():
-    return render_template('testapp/index2.html')
+@app.route('/r')
+def itirann1():
+    context = {
+        'insert_something1': '映画１',
+        'insert_something2': '映画２'
+    }
+    return render_template('testapp/index.html', context=context)
+
+# タイトル追加
 
 
+@app.route('/titleadd')
+def titleadd():
+    new_title = Title(titlename='title1')
+    config.db.session.add(new_title)
+    config.db.session.commit()
+    return "<p>Hello! A new title has been added.</p>"
+
+
+# タイトル羅列
+@app.route("/titlestest")
+def get_titles():
+    # データベースから全てのタイトルを取得
+    titles = Title.query.all()
+
+    # タイトル情報を辞書のリストに変換
+    title_list = [
+        {"id": title.id, "titlename": title.username}
+        for title in titles
+    ]
+
+    # JSON形式でレスポンスを返す
+    return jsonify(title_list)
+
+
+# 参考用
 @app.route("/test1")
 def hello_world():
     # 動作確認のため、新しいユーザーを一人追加してみる

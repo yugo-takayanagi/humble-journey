@@ -12,3 +12,13 @@ class User(db.Model):
 
     def __repr__(self):
         return f'<User {self.username}>'
+
+
+class Title(db.Model):
+    __tablename__ = 'titles'
+
+    id = db.Column(db.Integer, primary_key=True)
+    titlename = db.Column(db.String(80), unique=True, nullable=False)
+
+    def __repr__(self):
+        return f'<Title {self.titlename}>'
