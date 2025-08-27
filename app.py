@@ -86,7 +86,15 @@ def use_table(id):
     title = Title.query.get(id)
     if not title:
         return "指定されたIDのデータが見つかりません", 404
-    return render_template('testapp/context.html', title=title)
+    if not coarticle:
+        return render_template('testapp/context.html', title=title, comments=comments)
+    else:
+        coarticle = request.form["coarticle"]
+        new_comment = Comment(document=coarticle, titleid=title.id)
+        config.db.session.add(new_comment)
+        config.db.session.commit()
+        comments = Comment.query.all()
+    return render_template('testapp/context.html', title=title, comments=comments)
 
 
 # 参考用
