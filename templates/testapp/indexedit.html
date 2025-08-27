@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <h1>感想掲示板</h1>
+    <h2>コメント編集</h2>
+    <form action="/context/{{comment.idco}}" method="post">
+        <label for="docu">コメント</label>
+        <input type="text" name="docu" value="{{comment.document}}">
+        <button type="submit">保存する</button>
+        <a href="/context/{{title.id}}">キャンセル</a>
+    </form>
+</div>
+{% endblock %}

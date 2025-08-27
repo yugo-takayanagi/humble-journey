@@ -8,6 +8,7 @@
     {% for comment in comments %}
     {% if comment.titleid == title.id %}
     <p>{{comment.document}}</p>
+    <p><a href="/editco/{{ title.id }}">編集</a> | <a href='/destroyco/{{ title.id }}'>削除</a></p>
     {% endif %}
     {% endfor %}
 

@@ -86,7 +86,10 @@ def use_table(id):
     title = Title.query.get(id)
     if not title:
         return "指定されたIDのデータが見つかりません", 404
-    return render_template('testapp/context.html', title=title)
+    comments = Comment.query.all()
+    if not comments:
+        return "指定されたIDのデータが見つかりません", 404
+    return render_template('testapp/indexadd.html', title=title, comments=comments)
 
 
 @app.route('/context/<int:id>/addco', methods=['POST'])
@@ -102,7 +105,30 @@ def add_comment(id):
     return render_template('testapp/indexadd.html', title=title, comments=comments)
 
 
+@app.route('/editco/<int:id>')
+def editco(id, idco):
+    title = Title.query.get(id)
+    comment = Comment.query.get(idco)
+
+    if not comment:
+        return "指定されたタイトルが見つかりません", 404
+    return render_template('testapp/indexedit.html', title=title, comment=comment)
+
+
+@app.route('/destroyco/<int:id>')
+def destroyco(id, idco):
+    title = Title.query.get(id)
+    if not title:
+        return "指定されたタイトルが見つかりません", 404
+    comment = Comment.query.get(idco)
+    config.db.session.delete(comment)
+    config.db.session.commit()
+
+    return render_template('testapp/listdestroy.html', title=title)
+
 # 参考用
+
+
 @app.route("/test1")
 def hello_world():
     # 動作確認のため、新しいユーザーを一人追加してみる
