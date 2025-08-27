@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <h1>作品を追加</h1>
+    <form action="/result" method="post">
+        <label for="article">タイトル入力</label>
+        <input type="text" name="article">
+        <p></p>
+        <button type="submit">送信する</button>
+    </form>
+    <form action="/">
+        <p></p>
+        <button type="submit">戻る</button>
+    </form>
+</div>
+{% endblock %}

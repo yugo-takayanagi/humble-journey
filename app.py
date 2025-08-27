@@ -21,53 +21,41 @@ def init_db_command():
         config.db.create_all()  # 新しくテーブルを作成
     print("Initialized the database.")
 
-# 初期画面、タイトル一覧、初期
-
-
-@app.route('/')
-def itirann1():
-    context = {
-        'insert_something1': '映画１',
-        'insert_something2': '映画２'
-    }
-    return render_template('testapp/index.html', context=context)
 
 # 初期画面、タイトル一覧、繰り返しを用いて
 
 
-@app.route('/r')
-def itirann1():
-    context = {
-        'insert_something1': '映画１',
-        'insert_something2': '映画２'
-    }
-    return render_template('testapp/index.html', context=context)
+@app.route('/')
+def itirann():
+    # データベースから全てのタイトルを取得
+    titles = Title.query.all()
+    message = "感想掲示板"
+
+    return render_template('testapp/list2.html', titles=titles, message=message)
 
 # タイトル追加
 
 
 @app.route('/titleadd')
-def titleadd():
-    new_title = Title(titlename='title1')
+def addtest():
+    return render_template('testapp/list3.html')
+
+
+@app.route('/result', methods=["POST"])
+def resulttest():
+    article = request.form["article"]
+    new_title = Title(titlename=article)
     config.db.session.add(new_title)
     config.db.session.commit()
-    return "<p>Hello! A new title has been added.</p>"
+    return render_template('testapp/list4.html', article=article)
 
 
-# タイトル羅列
-@app.route("/titlestest")
-def get_titles():
-    # データベースから全てのタイトルを取得
-    titles = Title.query.all()
-
-    # タイトル情報を辞書のリストに変換
-    title_list = [
-        {"id": title.id, "titlename": title.username}
-        for title in titles
-    ]
-
-    # JSON形式でレスポンスを返す
-    return jsonify(title_list)
+@app.route('/context/<int:id>')
+def use_table(id):
+    title = Title.query.get(id)
+    if not title:
+        return "指定されたIDのデータが見つかりません", 404
+    return render_template('context.html', title=title)
 
 
 # 参考用
