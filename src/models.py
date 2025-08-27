@@ -13,7 +13,7 @@ class User(db.Model):
     def __repr__(self):
         return f'<User {self.username}>'
 
-
+#タイトル一覧のtable
 class Title(db.Model):
     __tablename__ = 'titles'
 
@@ -22,3 +22,14 @@ class Title(db.Model):
 
     def __repr__(self):
         return f'<Title {self.titlename}>'
+
+#コメント用のtable
+class Comment(db.Model):
+    __tablename__ = 'comment'
+
+    id = db.Column(db.Integer, primary_key=True)
+    titleid = db.Column(db.Integer)
+    document = db.Column(db.String(1000), unique=True, nullable=False)
+
+    def __repr__(self):
+        return f'<Comment {self.document}>'

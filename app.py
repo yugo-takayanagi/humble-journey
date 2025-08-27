@@ -2,7 +2,7 @@
 
 from flask import Flask, jsonify  # jsonifyを追加
 from src import config
-from src.models import User, Title  # Userモデル、Titleモデルをインポート
+from src.models import User, Title, Comment  # Userモデル、Titleモデル、Commentモデルをインポート
 from flask import request, render_template
 
 app = Flask(__name__)
@@ -50,12 +50,23 @@ def resulttest():
     return render_template('testapp/list4.html', article=article)
 
 
+@app.route('/destroy/<int:id>', methods=["POST"])
+def destroy(id):
+    title = Title.query.get(id)
+    if not title:
+        return "指定されたタイトルが見つかりません", 404
+    config.db.session.delete(title)
+    config.db.session.commit()
+
+    return render_template('testapp/list5.html')
+
+
 @app.route('/context/<int:id>')
 def use_table(id):
     title = Title.query.get(id)
     if not title:
         return "指定されたIDのデータが見つかりません", 404
-    return render_template('context.html', title=title)
+    return render_template('testapp/context.html', title=title)
 
 
 # 参考用
