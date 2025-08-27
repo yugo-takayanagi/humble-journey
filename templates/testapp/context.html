@@ -6,15 +6,13 @@
     <p><a href='/'>一覧に戻る</a> | <a href="/edit/{{ title.id }}">編集</a> | <a href='/destroy/{{ title.id }}'>削除</a></p>
 
     {% for comment in comments %}
-        {% if comment.titleid == title.id %}
-            <p>{{comment.document}}</p>
+    {% if comment.titleid == title.id %}
+    <p>{{comment.document}}</p>
+    {% endif %}
     {% endfor %}
 
-    <form action="/context/title.id" method="post">
-        <label for="coarticle">コメント入力</label>
-        <input type="text" name="coarticle">
-        <p></p>
-        <button type="submit">送信する</button>
+    <form action="/context/{{title.id}}/addco" method="post">
+        <button type="submit">コメント入力</button>
     </form>
 </div>
 {% endblock %}
