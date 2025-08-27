@@ -5,8 +5,8 @@
 
     {% for title in titles %}
     <p>
-        {{ title.id }},
-        <a href='context/{{title.id}}'>{{ title.titlename }}</a>
+        ・
+        <a href='/context/{{title.id}}'>{{ title.titlename }}</a>
     </p>
     {% endfor %}
     <p><a href='titleadd'>タイトル追加</a></p>

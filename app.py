@@ -31,14 +31,14 @@ def itirann():
     titles = Title.query.all()
     message = "感想掲示板"
 
-    return render_template('testapp/list2.html', titles=titles, message=message)
+    return render_template('testapp/listshow.html', titles=titles, message=message)
 
 # タイトル追加
 
 
 @app.route('/titleadd')
 def addtest():
-    return render_template('testapp/list3.html')
+    return render_template('testapp/listadd.html')
 
 
 @app.route('/result', methods=["POST"])
@@ -47,10 +47,11 @@ def resulttest():
     new_title = Title(titlename=article)
     config.db.session.add(new_title)
     config.db.session.commit()
-    return render_template('testapp/list4.html', article=article)
+    message = "を追加した"
+    return render_template('testapp/listresult.html', article=article, message=message)
 
 
-@app.route('/destroy/<int:id>', methods=["POST"])
+@app.route('/destroy/<int:id>', methods=["GET"])
 def destroy(id):
     title = Title.query.get(id)
     if not title:
@@ -58,7 +59,26 @@ def destroy(id):
     config.db.session.delete(title)
     config.db.session.commit()
 
-    return render_template('testapp/list5.html')
+    return render_template('testapp/listdestroy.html')
+
+
+@app.route('/edit/<int:id>')
+def edit(id):
+    title = Title.query.get(id)
+    if not title:
+        return "指定されたタイトルが見つかりません", 404
+    return render_template('testapp/listedit.html', title=title)
+
+
+@app.route('/update/<int:id>', methods=["POST"])
+def update(id):
+    title = Title.query.get(id)
+    if not title:
+        return "指定されたタイトルが見つかりません", 404
+    title.titlename = request.form['titlename']
+    config.db.session.commit()
+    message = "に編集した"
+    return render_template('testapp/listresult.html', article=title.titlename, message=message)
 
 
 @app.route('/context/<int:id>')

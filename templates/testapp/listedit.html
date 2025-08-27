@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <h1>感想掲示板</h1>
+    <h2>編集ページ</h2>
+    <form action="/update/{{title.id}}" method="post">
+        <label for="titlename">タイトル</label>
+        <input type="text" name="titlename" value="{{title.titlename}}">
+        <button type="submit">保存する</button>
+        <a href="/context/{{title.id}}">キャンセル</a>
+    </form>
+</div>
+{% endblock %}
