@@ -88,7 +88,8 @@ def use_table(id):
         return "指定されたIDのデータが見つかりません", 404
     comments = Comment.query.all()
     if not comments:
-        return "指定されたIDのデータが見つかりません", 404
+        #        return "指定されたIDのデータが見つかりません", 404
+        return render_template('testapp/indexadd.html', title=title)
     return render_template('testapp/indexadd.html', title=title, comments=comments)
 
 
@@ -102,6 +103,8 @@ def add_comment(id):
     config.db.session.add(new_comment)
     config.db.session.commit()
     comments = Comment.query.all()
+    if not comments:
+        return "指定されたタイトルが見つかりません", 404
     return render_template('testapp/indexadd.html', title=title, comments=comments)
 
 
@@ -109,7 +112,8 @@ def add_comment(id):
 def editco(id, idco):
     title = Title.query.get(id)
     comment = Comment.query.get(idco)
-
+    if not comment:
+        return "指定されたタイトルが見つかりません", 404
     if not comment:
         return "指定されたタイトルが見つかりません", 404
     return render_template('testapp/indexedit.html', title=title, comment=comment)
@@ -121,6 +125,8 @@ def destroyco(id, idco):
     if not title:
         return "指定されたタイトルが見つかりません", 404
     comment = Comment.query.get(idco)
+    if not comment:
+        return "指定されたタイトルが見つかりません", 404
     config.db.session.delete(comment)
     config.db.session.commit()
 
