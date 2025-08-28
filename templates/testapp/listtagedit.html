@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <h1>{{ message }}</h1>
+    <h3>どのタイトルを編集しますか？</h3>
+
+    {% for title in titles %}
+    <p>
+        ・
+        <a href='/edit/{{title.id}}'>{{ title.titlename }}</a>
+    </p>
+    {% endfor %}
+</div>
+{% endblock %}

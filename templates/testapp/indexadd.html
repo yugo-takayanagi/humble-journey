@@ -3,18 +3,20 @@
 <div class="container">
     <h1>感想掲示板</h1>
     <h1>{{ title.titlename }}</h1>
+    <h3>{{ message }}</h3>
     <p><a href='/'>一覧に戻る</a> | <a href="/edit/{{ title.id }}">編集</a> | <a href='/destroy/{{ title.id }}'>削除</a></p>
 
-    {% for comment in comments %}
-    {% if comment.titleid == title.id %}
-    <p>{{comment.document}}</p>
-    <p><a href="/editco/{{ title.id }}">編集</a> | <a href='/destroyco/{{ title.id }}'>削除</a></p>
+    {% if comments|length == 0 %}
+    <p>まだコメントがありません。</p>
     {% endif %}
+    {% for comment in comments %}
+    <p>{{comment.document}}</p>
+    <p><a href="/editco/{{ title.id }}/{{ comment.idco }}">編集</a> | <a href='/destroyco/{{ title.id }}/{{ comment.idco }}'>削除</a></p>
     {% endfor %}
 
-    <form action="/context/{{title.id}}/addco" method="post">
+    <form action="/context/{{title.id}}/addco" method="post" required>
         <label for="coarticle">コメント入力</label>
-        <input type="text" name="coarticle">
+        <input type="text" name="coarticle" requierd>
         <p></p>
         <button type="submit">送信する</button>
     </form>
